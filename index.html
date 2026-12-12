@@ -187,7 +187,84 @@
   .confetti { position: absolute; top: -60px; font-size: 36px; animation: fall linear forwards; }
   @keyframes fall { to { transform: translateY(115vh) rotate(540deg); } }
 
+  .art img { width: 1em; height: 1em; object-fit: contain; display: block; border-radius: .1em; }
+  .icon-btn.small { font-size: 15px; padding: 8px 14px; }
+  .pick.own h2 { padding-right: 46px; }
+  .hero .art img, .ft .art img { width: 1.35em; height: 1.35em; }
+  .icon-btn.small .emoji { font-size: 18px; }
+
+  /* Own schedules on home */
+  .section { font-size: 26px; margin: 40px 0 16px; }
+  .pick-wrap { position: relative; display: grid; }
+  .edit-fab {
+    position: absolute; top: 22px; right: 12px; width: 48px; height: 48px; border: 0; border-radius: 50%;
+    background: #fff; box-shadow: var(--shadow); font-size: 22px;
+  }
+  .new-card {
+    min-height: 170px; border: 4px dashed rgba(43, 45, 66, .25); border-radius: var(--radius);
+    background: rgba(255, 255, 255, .55); font-size: 22px; font-weight: 900;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+  }
+  .new-card .emoji { font-size: 48px; }
+  .tools { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-top: 30px; }
+
+  /* Editor */
+  .editor { display: grid; gap: 18px; max-width: 760px; margin: 0 auto; }
+  .editor .panel { margin: 0; }
+  .field { display: grid; gap: 8px; font-size: 18px; font-weight: 800; margin-bottom: 18px; }
+  .row { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+  .input {
+    font: inherit; font-size: 20px; font-weight: 700; color: var(--ink); width: 100%; min-width: 0;
+    padding: 12px 16px; border: 3px solid #d9d6f0; border-radius: 16px; background: #fff;
+  }
+  .input:focus { outline: none; border-color: var(--green); }
+  .icon-pick { width: 96px; height: 96px; font-size: 56px; padding: 0; }
+  .swatches { display: flex; gap: 10px; flex-wrap: wrap; }
+  .swatch { width: 44px; height: 44px; border-radius: 50%; border: 4px solid #fff; background: var(--c); box-shadow: var(--shadow); }
+  .swatch[aria-pressed="true"] { outline: 4px solid var(--ink); }
+  .types { margin: 0; }
+  .help { margin: 0; font-size: 16px; font-weight: 600; opacity: .75; }
+  .check { display: flex; gap: 10px; align-items: center; font-weight: 700; }
+  .check input { width: 24px; height: 24px; }
+  .ed-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .ed-row {
+    display: grid; grid-template-columns: 56px 80px 1fr auto; gap: 10px; align-items: center;
+    background: #fff; border-radius: 20px; padding: 8px; box-shadow: 0 3px 0 rgba(43, 45, 66, .08);
+  }
+  .ed-tag { font-size: 15px; font-weight: 900; text-align: center; }
+  .ed-pic { width: 80px; height: 80px; font-size: 48px; padding: 0; border-radius: 18px; box-shadow: none; background: #f4f2ff; }
+  .ed-tools { display: flex; gap: 4px; }
+  .ed-tools button { width: 42px; height: 42px; border: 0; border-radius: 12px; background: #f4f2ff; font-size: 20px; }
+  .ed-tools button:disabled { opacity: .3; cursor: default; }
+  .add-btn {
+    width: 100%; margin-top: 12px; padding: 14px; border: 4px dashed rgba(43, 45, 66, .25); border-radius: 20px;
+    background: transparent; font-size: 20px; font-weight: 900;
+  }
+  .danger { color: #c0392b; }
+  .error { margin: 0; min-height: 1em; text-align: center; font-weight: 800; color: #c0392b; }
+
+  /* Picture picker */
+  .modal {
+    position: fixed; inset: 0; z-index: 20; background: rgba(43, 45, 66, .45);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .sheet {
+    width: min(100%, 900px); max-height: 88vh; padding: 16px; border-radius: 28px; background: var(--sky2);
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .sheet-head { display: flex; gap: 10px; }
+  .pk-cats { margin: 0; flex-wrap: nowrap; overflow-x: auto; padding: 4px 2px 12px; }
+  .pk-cats .chip { flex: 0 0 auto; white-space: nowrap; }
+  .sheet-head, .pk-cats { flex-shrink: 0; }
+  .pk-grid { overflow-y: auto; padding: 4px; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }
+
   @media (max-width: 640px) {
+    .bar .icon-btn.small { order: 3; }
+    .ed-row { grid-template-columns: 34px 64px 1fr; }
+    .ed-pic { width: 64px; height: 64px; font-size: 40px; }
+    .ed-tools { grid-column: 2 / -1; justify-content: flex-end; }
+    .modal { align-items: flex-end; }
+    .sheet { border-radius: 28px 28px 0 0; }
     .ft { gap: 6px; }
     .ft-title { font-size: 20px; letter-spacing: 1px; }
     .ft .pic { min-height: 190px; font-size: 76px; padding: 10px; }
@@ -225,7 +302,7 @@
 <main id="app"></main>
 
 <script>
-// Each picture: e = emoji, b = optional small badge emoji, t = text.
+// Each picture: e = emoji, b = optional small badge emoji, img = photo (data URL), t = text.
 const ACTIVITIES = [
   { id: "bada", e: "🛁", t: "Bada" },
   { id: "sova", e: "🛏️", t: "Sova" },
@@ -244,6 +321,7 @@ const SCHEDULES = [
     id: "spel", type: "firstThen", c: "#e76f51", e: "🎮",
     title: "Sluta spela", desc: "Först sluta spela, sedan något annat",
     first: { e: "🎮", b: "✋", t: "Sluta spela" },
+    choices: ACTIVITIES, timer: true, timerText: "Hur länge till får jag spela?",
   },
   {
     id: "klae", type: "steps", c: "#2a9d8f", e: "🧥",
@@ -297,10 +375,27 @@ const SCHEDULES = [
   },
 ];
 
+// Picture library for the editor: "emoji text" separated by "|".
+const LIBRARY = [
+  ["👕", "Kläder", "👕 Tröja|👖 Byxor|🩳 Shorts|👗 Klänning|🩲 Kalsonger|🧦 Strumpor|👟 Skor|👢 Stövlar|🥾 Kängor|🩴 Sandaler|🧥 Jacka|🧣 Halsduk|🧤 Vantar|🧢 Mössa|👒 Hatt|🩱 Baddräkt|🕶️ Solglasögon|🎒 Ryggsäck|☂️ Paraply"],
+  ["🪥", "Hygien", "🚽 Gå på toa|🧻 Torka sig|🧼 Tvätta händerna|🪥 Borsta tänderna|🛁 Bada|🚿 Duscha|🪮 Kamma håret|🧴 Smörja in|🤧 Snyta sig|💊 Ta medicin"],
+  ["🍽️", "Mat", "🍽️ Äta|🥣 Frukost|🥪 Smörgås|🍝 Middag|🍎 Frukt|🍌 Banan|🥕 Grönsaker|🥛 Mjölk|💧 Vatten|🧃 Juice|🍪 Kaka|🍦 Glass|🍿 Popcorn"],
+  ["⚽", "Göra", "🎮 Spela|📺 Titta på TV|📱 Surfplatta|📚 Läsa|🎨 Rita|🧩 Pussla|🧱 Bygga|🧸 Leka|⚽ Fotboll|🚲 Cykla|🛴 Sparkcykel|🛝 Lekpark|🏊 Simma|🎵 Musik|💃 Dansa|🛷 Åka pulka|⛸️ Åka skridskor|🧹 Städa|🌱 Vattna"],
+  ["🏠", "Platser", "🏠 Hem|🏫 Förskolan|🏫 Skolan|🛒 Affären|🌳 Skogen|🏖️ Stranden|🏥 Doktorn|🦷 Tandläkaren|💇 Frisören|🚗 Bil|🚌 Buss|🚆 Tåg|🚲 Cykel|👵 Mormor|👴 Morfar|🎂 Kalas"],
+  ["😊", "Känslor", "😊 Glad|😢 Ledsen|😠 Arg|😨 Rädd|😴 Trött|🤒 Sjuk|🤗 Kram|🧘 Lugn|👍 Bra|🙋 Fråga|🤫 Tyst|✋ Stopp|⏳ Vänta|🛑 Sluta"],
+  ["🌙", "Dagen", "☀️ Morgon|🌙 Kväll|🛏️ Sova|😴 Sov gott|📖 Saga|🦷 Tänder|⏰ Vakna|🐶 Hund|🐱 Katt|🌧️ Regn|❄️ Snö|🎁 Present|⭐ Stjärna|🏁 Klart!"],
+].map(([e, t, items]) => ({
+  e, t, items: items.split("|").map(x => ({ e: x.slice(0, x.indexOf(" ")), t: x.slice(x.indexOf(" ") + 1) })),
+}));
+
+const COLORS = ["#e76f51", "#2a9d8f", "#7b6cf6", "#ffb703", "#ff8fab", "#3a86ff"];
+const STORE = "bildstod-egna";
+
 const app = document.getElementById("app");
 const soundBtn = document.getElementById("sound");
 let soundOn = localStorage.getItem("bildstod-ljud") !== "av";
 let timer = null;
+let own = loadOwn();
 
 // ---------- helpers ----------
 function esc(s) {
@@ -308,12 +403,15 @@ function esc(s) {
 }
 
 function art(p) {
-  return `<span class="art emoji">${p.e}${p.b ? `<span class="badge emoji">${p.b}</span>` : ""}</span>`;
+  if (p.img) return `<span class="art"><img src="${esc(p.img)}" alt=""></span>`;
+  return `<span class="art emoji">${esc(p.e)}${p.b ? `<span class="badge emoji">${esc(p.b)}</span>` : ""}</span>`;
 }
 
 function picHtml(p, cls = "", attrs = "") {
   return `<button type="button" class="pic ${cls}" ${attrs}>${art(p)}<span class="label">${esc(p.t)}</span></button>`;
 }
+
+const iconOf = s => s.icon || { e: s.e };
 
 function go(hash) { location.hash = hash; }
 
@@ -323,7 +421,7 @@ function renderSound() {
 }
 
 function speak(text) {
-  if (!soundOn || !("speechSynthesis" in window)) return;
+  if (!text || !soundOn || !("speechSynthesis" in window)) return;
   speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text);
   u.lang = "sv-SE";
@@ -355,37 +453,161 @@ function stopTimer() {
   timer = null;
 }
 
+// ---------- own schedules (stored in this browser only) ----------
+function newId() {
+  return "egen-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+}
+
+// Validates pictures and schedules from storage or imported files.
+function cleanPic(p) {
+  if (!p || typeof p !== "object") return null;
+  const img = typeof p.img === "string" && /^data:image\/(png|jpeg|webp|gif);base64,[a-z0-9+/=]+$/i.test(p.img) ? p.img : undefined;
+  const e = typeof p.e === "string" ? p.e.slice(0, 16) : "";
+  if (!img && !e) return null;
+  return { e, img, b: typeof p.b === "string" && p.b ? p.b.slice(0, 16) : undefined, t: String(p.t ?? "").slice(0, 60) };
+}
+
+function cleanSchedule(s) {
+  if (!s || typeof s !== "object") return null;
+  const steps = Array.isArray(s.steps) ? s.steps.map(cleanPic).filter(Boolean) : [];
+  if (!steps.length) return null;
+  return {
+    id: /^egen-[a-z0-9]+$/.test(s.id) ? s.id : newId(),
+    title: String(s.title || "Mitt bildstöd").slice(0, 60),
+    type: s.type === "firstThen" && steps.length > 1 ? "firstThen" : "steps",
+    c: COLORS.includes(s.c) ? s.c : COLORS[0],
+    icon: cleanPic(s.icon) || steps[0],
+    timer: !!s.timer,
+    steps,
+  };
+}
+
+function loadOwn() {
+  try {
+    const list = JSON.parse(localStorage.getItem(STORE)) || [];
+    return list.map(cleanSchedule).filter(Boolean);
+  } catch (_) { return []; }
+}
+
+function saveOwn() {
+  try {
+    localStorage.setItem(STORE, JSON.stringify(own));
+    return true;
+  } catch (_) {
+    alert("Det finns inte plats att spara mer. Ta bort några egna foton eller bildstöd och försök igen.");
+    return false;
+  }
+}
+
+// Turns a stored schedule into the shape the play views use.
+function asView(o) {
+  if (o.type === "firstThen") {
+    return { ...o, own: true, first: o.steps[0], choices: o.steps.slice(1).map((p, i) => ({ ...p, id: String(i) })),
+      timerText: "Hur lång tid är det kvar?" };
+  }
+  return { ...o, own: true, variants: [{ id: "-", steps: o.steps }] };
+}
+
+function findSchedule(id) {
+  const o = own.find(x => x.id === id);
+  return o ? asView(o) : SCHEDULES.find(x => x.id === id);
+}
+
+function exportOwn() {
+  const blob = new Blob([JSON.stringify({ app: "bildstod", version: 1, schedules: own })], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "mina-bildstod.json";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+async function importOwn(file) {
+  try {
+    const data = JSON.parse(await file.text());
+    const list = (Array.isArray(data) ? data : data.schedules || []).map(cleanSchedule).filter(Boolean);
+    if (!list.length) throw new Error();
+    list.forEach(s => {
+      const i = own.findIndex(x => x.id === s.id);
+      if (i >= 0) own[i] = s; else own.push(s);
+    });
+    if (saveOwn()) alert(`${list.length} bildstöd lästes in.`);
+  } catch (_) {
+    alert("Filen kunde inte läsas. Välj en fil som sparats från den här sidan.");
+  }
+  route();
+}
+
+function readPhoto(file) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    const url = URL.createObjectURL(file);
+    img.onload = () => {
+      const k = Math.min(1, 320 / Math.max(img.width, img.height));
+      const c = document.createElement("canvas");
+      c.width = Math.round(img.width * k);
+      c.height = Math.round(img.height * k);
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      resolve(c.toDataURL("image/jpeg", 0.8));
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("bad image")); };
+    img.src = url;
+  });
+}
+
 // ---------- views ----------
+function card(s) {
+  const pics = s.own ? s.steps
+    : s.type === "steps" ? s.variants[s.variants.length - 1].steps : [s.first, ...s.choices.slice(0, 4)];
+  const desc = s.desc || (s.type === "firstThen" ? "Först – sedan" : `${s.steps.length} steg`);
+  return `<div class="pick-wrap">
+    <button type="button" class="pick ${s.own ? "own" : ""}" style="--c:${s.c}" data-id="${s.id}">
+      <span class="big">${art(iconOf(s))}</span>
+      <h2>${esc(s.title)}</h2>
+      <p>${esc(desc)}</p>
+      <span class="mini" aria-hidden="true">${pics.slice(0, 6).map(p => art({ e: p.e, img: p.img })).join("")}</span>
+    </button>
+    ${s.own ? `<button type="button" class="edit-fab" data-edit="${s.id}" aria-label="Ändra ${esc(s.title)}"><span class="emoji">✏️</span></button>` : ""}
+  </div>`;
+}
+
 function home() {
   app.innerHTML = `
     <div class="hello">
       <h1>Hej! Vad ska vi göra? <span class="emoji">👋</span></h1>
       <p>Välj ett bildstöd</p>
     </div>
+    <div class="list">${SCHEDULES.map(card).join("")}</div>
+    <h2 class="section"><span class="emoji">⭐</span> Mina egna bildstöd</h2>
     <div class="list">
-      ${SCHEDULES.map(s => {
-        const pics = s.type === "steps" ? s.variants[s.variants.length - 1].steps : [s.first, ...ACTIVITIES.slice(0, 4)];
-        return `
-        <button type="button" class="pick" style="--c:${s.c}" data-id="${s.id}">
-          <span class="big emoji">${s.e}</span>
-          <h2>${esc(s.title)}</h2>
-          <p>${esc(s.desc)}</p>
-          <span class="mini emoji" aria-hidden="true">${pics.slice(0, 6).map(p => p.e).join("")}</span>
-        </button>`;
-      }).join("")}
+      ${own.map(o => card(asView(o))).join("")}
+      <button type="button" class="new-card" data-new><span class="emoji">➕</span> Skapa nytt bildstöd</button>
+    </div>
+    <div class="tools">
+      ${own.length ? `<button type="button" class="icon-btn small" data-export><span class="emoji">💾</span> Spara kopia till fil</button>` : ""}
+      <label class="icon-btn small"><span class="emoji">📂</span> Hämta från fil
+        <input type="file" accept=".json,application/json" hidden data-import></label>
     </div>`;
   app.querySelectorAll(".pick").forEach(b => b.onclick = () => go(b.dataset.id));
+  app.querySelectorAll("[data-edit]").forEach(b => b.onclick = () => go(`redigera/${b.dataset.edit}`));
+  app.querySelector("[data-new]").onclick = () => go("ny");
+  const exp = app.querySelector("[data-export]");
+  if (exp) exp.onclick = exportOwn;
+  app.querySelector("[data-import]").onchange = e => e.target.files[0] && importOwn(e.target.files[0]);
 }
 
 function bar(s) {
   return `<div class="bar">
     <button type="button" class="icon-btn" data-home><span class="emoji">🏠</span> Hem</button>
-    <h1><span class="emoji">${s.e}</span> ${esc(s.title)}</h1>
+    <h1>${art(iconOf(s))} ${esc(s.title)}</h1>
+    <button type="button" class="icon-btn small" data-edit-this><span class="emoji">✏️</span> ${s.own ? "Ändra" : "Gör egen kopia"}</button>
   </div>`;
 }
 
-function bindHome() {
+function bindBar(s, sub) {
   app.querySelector("[data-home]").onclick = () => go("");
+  app.querySelector("[data-edit-this]").onclick = () => go(s.own ? `redigera/${s.id}` : `kopia/${s.id}/${sub || ""}`);
 }
 
 function steps(s, variantId, step) {
@@ -418,7 +640,7 @@ function steps(s, variantId, step) {
       </div>
     </div>`;
 
-  bindHome();
+  bindBar(s, v.id);
   app.querySelectorAll("[data-v]").forEach(b => b.onclick = () => go(`${s.id}/${b.dataset.v}/0`));
   app.querySelectorAll("[data-i]").forEach(b => b.onclick = () => go(url(+b.dataset.i)));
   app.querySelector("[data-say]").onclick = () => speak(cur.t);
@@ -431,7 +653,7 @@ function steps(s, variantId, step) {
 }
 
 function firstThen(s, actId, phase) {
-  const act = ACTIVITIES.find(a => a.id === actId) || ACTIVITIES[0];
+  const act = s.choices.find(a => a.id === actId) || s.choices[0];
   phase = Math.max(0, Math.min(2, phase | 0));
   const url = (a, p) => `${s.id}/${a}/${p}`;
 
@@ -451,41 +673,41 @@ function firstThen(s, actId, phase) {
     <div class="stage" style="margin-top:22px">
       <div class="actions">
         <button type="button" class="ghost" data-back ${phase === 0 ? "disabled" : ""}>⬅ Tillbaka</button>
-        <button type="button" class="done-btn" data-done><span class="emoji">👍</span> ${phase === 0 ? "Jag har slutat!" : "Klar!"}</button>
+        <button type="button" class="done-btn" data-done><span class="emoji">👍</span> ${phase === 0 && s.id === "spel" ? "Jag har slutat!" : "Klar!"}</button>
       </div>
     </div>
-    ${phase === 0 ? `
+    ${phase === 0 && s.timer ? `
     <div class="panel">
-      <h2><span class="emoji">⏳</span> Hur länge till får jag spela?</h2>
+      <h2><span class="emoji">⏳</span> ${esc(s.timerText)}</h2>
       <div class="timer-row" id="timer-row">
         ${[1, 2, 5].map(m => `<button type="button" class="chip" data-min="${m}"><span class="emoji">⏱️</span> ${m} min</button>`).join("")}
         <div class="clock" id="clock" hidden></div>
       </div>
     </div>` : ""}
+    ${s.choices.length > 1 ? `
     <div class="panel">
       <h2><span class="emoji">👉</span> Vad ska vi göra sedan?</h2>
       <div class="choices">
-        ${ACTIVITIES.map(a => picHtml(a, "choice", `data-a="${a.id}" aria-pressed="${a.id === act.id}"`)).join("")}
+        ${s.choices.map(a => picHtml(a, "choice", `data-a="${a.id}" aria-pressed="${a.id === act.id}"`)).join("")}
       </div>
-    </div>`;
+    </div>` : ""}`;
 
-  bindHome();
-  const sayAll = () => speak(phase === 0 ? `Först ${s.first.t.toLowerCase()}. Sedan ${act.t.toLowerCase()}.` : `Nu: ${act.t}`);
+  bindBar(s);
   app.querySelector("[data-say-first]").onclick = () => speak(s.first.t);
   app.querySelector("[data-say-then]").onclick = () => speak(act.t);
   app.querySelector("[data-back]").onclick = () => go(url(act.id, phase - 1));
   app.querySelector("[data-done]").onclick = () => go(url(act.id, phase + 1));
   app.querySelectorAll("[data-a]").forEach(b => b.onclick = () => go(url(b.dataset.a, Math.min(phase, 1))));
-  app.querySelectorAll("[data-min]").forEach(b => b.onclick = () => startTimer(+b.dataset.min * 60));
+  app.querySelectorAll("[data-min]").forEach(b => b.onclick = () => startTimer(s.id, +b.dataset.min * 60));
 
   if (phase === 0 && timer) drawClock();
   if (phase === 2) party(() => go(url(act.id, 0)));
-  else sayAll();
+  else speak(phase === 0 ? `Först ${s.first.t}. Sedan ${act.t}.` : `Nu: ${act.t}`);
 }
 
-function startTimer(seconds) {
+function startTimer(sid, seconds) {
   stopTimer();
-  timer = { total: seconds, end: Date.now() + seconds * 1000 };
+  timer = { sid, total: seconds, end: Date.now() + seconds * 1000 };
   timer.id = setInterval(drawClock, 250);
   drawClock();
 }
@@ -507,9 +729,10 @@ function drawClock() {
     </svg>
     <span class="left">${left > 0 ? `${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}` : "Slut! ✋"}</span>`;
   if (left === 0) {
+    const spel = timer.sid === "spel";
     stopTimer();
     chime();
-    setTimeout(() => speak("Nu är tiden slut. Stäng av spelet."), 800);
+    setTimeout(() => speak(spel ? "Nu är tiden slut. Stäng av spelet." : "Nu är tiden slut."), 800);
   }
 }
 
@@ -542,14 +765,194 @@ function party(onAgain) {
   setTimeout(() => speak("Bra jobbat!"), 700);
 }
 
+// ---------- editor ----------
+let draft = null;
+
+function startEditor(mode, id, sub) {
+  const strip = p => ({ e: p.e, b: p.b, img: p.img, t: p.t });
+  if (mode === "redigera") {
+    const o = own.find(x => x.id === id);
+    if (!o) return go("");
+    draft = { ...structuredClone(o), isNew: false };
+  } else if (mode === "kopia" && SCHEDULES.some(x => x.id === id)) {
+    const s = SCHEDULES.find(x => x.id === id);
+    const base = { id: newId(), c: s.c, icon: { e: s.e, t: "" }, isNew: true };
+    if (s.type === "firstThen") {
+      draft = { ...base, title: `${s.title} (egen)`, type: "firstThen", timer: !!s.timer, steps: [s.first, ...s.choices].map(strip) };
+    } else {
+      const v = s.variants.find(x => x.id === sub) || s.variants[0];
+      draft = { ...base, title: s.variants.length > 1 ? `${s.title} (${v.t})` : `${s.title} (egen)`, type: "steps", timer: false, steps: v.steps.map(strip) };
+    }
+  } else {
+    draft = { id: newId(), title: "", type: "steps", c: COLORS[own.length % COLORS.length], icon: null, timer: false, steps: [], isNew: true };
+  }
+  renderEditor();
+}
+
+function renderEditor() {
+  const d = draft, ft = d.type === "firstThen";
+  const icon = d.icon || d.steps[0] || { e: "⭐" };
+  app.innerHTML = `
+    <div class="bar">
+      <button type="button" class="icon-btn" data-cancel><span class="emoji">✖️</span> Avbryt</button>
+      <h1><span class="emoji">✏️</span> ${d.isNew ? "Nytt bildstöd" : "Ändra bildstöd"}</h1>
+    </div>
+    <div class="editor">
+      <section class="panel">
+        <label class="field">Namn
+          <input class="input" id="ed-title" maxlength="60" placeholder="T.ex. Gå till förskolan" value="${esc(d.title)}">
+        </label>
+        <div class="field">Bild och färg
+          <div class="row">
+            <button type="button" class="pic icon-pick" data-icon aria-label="Byt bild för bildstödet">${art(icon)}</button>
+            <div class="swatches">
+              ${COLORS.map(c => `<button type="button" class="swatch" style="--c:${c}" data-c="${c}" aria-pressed="${c === d.c}" aria-label="Färg ${c}"></button>`).join("")}
+            </div>
+          </div>
+        </div>
+        <div class="field">Sort
+          <div class="chips types">
+            <button type="button" class="chip" data-type="steps" aria-pressed="${!ft}"><span class="emoji">🪜</span> Steg för steg</button>
+            <button type="button" class="chip" data-type="firstThen" aria-pressed="${ft}"><span class="emoji">➡️</span> Först – sedan</button>
+          </div>
+          <p class="help">${ft
+            ? "Första bilden visas under FÖRST. De andra bilderna blir SEDAN-val som barnet kan välja mellan."
+            : "Barnet går igenom bilderna i ordning och trycker Klar efter varje steg."}</p>
+          ${ft ? `<label class="check"><input type="checkbox" id="ed-timer" ${d.timer ? "checked" : ""}> Visa tidtagare (1, 2 eller 5 min)</label>` : ""}
+        </div>
+      </section>
+      <section class="panel">
+        <h2><span class="emoji">🖼️</span> Bilder (${d.steps.length})</h2>
+        <ol class="ed-steps">
+          ${d.steps.map((p, i) => `<li class="ed-row">
+            <span class="ed-tag">${ft ? (i === 0 ? "FÖRST" : "SEDAN") : i + 1}</span>
+            <button type="button" class="pic ed-pic" data-repic="${i}" aria-label="Byt bild ${i + 1}">${art(p)}</button>
+            <input class="input ed-text" data-text="${i}" maxlength="60" value="${esc(p.t)}" placeholder="Skriv text" aria-label="Text för bild ${i + 1}">
+            <div class="ed-tools">
+              <button type="button" data-up="${i}" ${i === 0 ? "disabled" : ""} aria-label="Flytta upp"><span class="emoji">⬆️</span></button>
+              <button type="button" data-down="${i}" ${i === d.steps.length - 1 ? "disabled" : ""} aria-label="Flytta ner"><span class="emoji">⬇️</span></button>
+              <button type="button" data-del="${i}" aria-label="Ta bort bild ${i + 1}"><span class="emoji">🗑️</span></button>
+            </div>
+          </li>`).join("")}
+        </ol>
+        <button type="button" class="add-btn" data-add><span class="emoji">➕</span> Lägg till bild</button>
+      </section>
+      <p class="error" id="ed-error" role="alert"></p>
+      <div class="actions">
+        ${d.isNew ? "" : `<button type="button" class="ghost danger" data-remove><span class="emoji">🗑️</span> Ta bort bildstödet</button>`}
+        <button type="button" class="done-btn" data-save><span class="emoji">💾</span> Spara</button>
+      </div>
+    </div>`;
+
+  const q = s => app.querySelector(s), qa = s => app.querySelectorAll(s);
+  const move = (i, j) => { [d.steps[i], d.steps[j]] = [d.steps[j], d.steps[i]]; renderEditor(); };
+  q("#ed-title").oninput = e => d.title = e.target.value;
+  q("[data-cancel]").onclick = () => go(d.isNew ? "" : d.id);
+  q("[data-icon]").onclick = () => openPicker(p => { d.icon = p; renderEditor(); });
+  qa("[data-c]").forEach(b => b.onclick = () => { d.c = b.dataset.c; renderEditor(); });
+  qa("[data-type]").forEach(b => b.onclick = () => { d.type = b.dataset.type; renderEditor(); });
+  if (ft) q("#ed-timer").onchange = e => d.timer = e.target.checked;
+  qa("[data-text]").forEach(inp => inp.oninput = () => d.steps[+inp.dataset.text].t = inp.value);
+  qa("[data-up]").forEach(b => b.onclick = () => move(+b.dataset.up, +b.dataset.up - 1));
+  qa("[data-down]").forEach(b => b.onclick = () => move(+b.dataset.down, +b.dataset.down + 1));
+  qa("[data-del]").forEach(b => b.onclick = () => { d.steps.splice(+b.dataset.del, 1); renderEditor(); });
+  qa("[data-repic]").forEach(b => b.onclick = () => openPicker(p => {
+    const i = +b.dataset.repic;
+    d.steps[i] = { ...p, t: p.t || d.steps[i].t };
+    renderEditor();
+  }));
+  q("[data-add]").onclick = () => openPicker(p => {
+    d.steps.push(p);
+    renderEditor();
+    app.querySelector(".ed-row:last-child .ed-text")?.scrollIntoView({ block: "center" });
+  });
+  q("[data-save]").onclick = saveDraft;
+  const rm = q("[data-remove]");
+  if (rm) rm.onclick = () => {
+    if (!confirm(`Vill du ta bort "${d.title || "bildstödet"}"?`)) return;
+    own = own.filter(x => x.id !== d.id);
+    saveOwn();
+    go("");
+  };
+}
+
+function saveDraft() {
+  const d = draft, min = d.type === "firstThen" ? 2 : 1;
+  if (d.steps.length < min) {
+    document.getElementById("ed-error").textContent = min === 2
+      ? "Lägg till minst två bilder: en för FÖRST och en för SEDAN."
+      : "Lägg till minst en bild.";
+    return;
+  }
+  const s = cleanSchedule({ ...d, title: d.title.trim() || "Mitt bildstöd", icon: d.icon || d.steps[0] });
+  const i = own.findIndex(x => x.id === s.id);
+  const before = own.slice();
+  if (i >= 0) own[i] = s; else own.push(s);
+  if (!saveOwn()) { own = before; return; }
+  go(s.id);
+}
+
+function openPicker(onPick) {
+  let cat = 0, query = "";
+  const el = document.createElement("div");
+  el.className = "modal";
+  el.innerHTML = `
+    <div class="sheet" role="dialog" aria-modal="true" aria-label="Välj bild">
+      <div class="sheet-head">
+        <input class="input" type="search" placeholder="🔍 Sök, t.ex. skor" data-q>
+        <button type="button" class="icon-btn" data-close aria-label="Stäng"><span class="emoji">✖️</span></button>
+      </div>
+      <div class="chips pk-cats">
+        ${LIBRARY.map((c, i) => `<button type="button" class="chip" data-cat="${i}"><span class="emoji">${c.e}</span> ${c.t}</button>`).join("")}
+        <label class="chip photo"><span class="emoji">📷</span> Eget foto
+          <input type="file" accept="image/*" hidden data-photo></label>
+      </div>
+      <div class="choices pk-grid"></div>
+    </div>`;
+  const grid = el.querySelector(".pk-grid");
+  const close = () => { el.remove(); document.removeEventListener("keydown", onKey); };
+  const done = p => { close(); onPick(p); };
+  const onKey = e => e.key === "Escape" && close();
+
+  function draw() {
+    const items = query
+      ? LIBRARY.flatMap(c => c.items).filter(p => p.t.toLowerCase().includes(query))
+      : LIBRARY[cat].items;
+    el.querySelectorAll("[data-cat]").forEach(b => b.setAttribute("aria-pressed", !query && +b.dataset.cat === cat));
+    grid.innerHTML = items.length
+      ? items.map((p, i) => picHtml(p, "choice", `data-k="${i}"`)).join("")
+      : `<p class="help">Hittade ingen bild. Prova ett annat ord eller ta ett eget foto.</p>`;
+    grid.querySelectorAll("[data-k]").forEach(b => b.onclick = () => done({ ...items[+b.dataset.k] }));
+  }
+
+  el.querySelector("[data-q]").oninput = e => { query = e.target.value.trim().toLowerCase(); draw(); };
+  el.querySelectorAll("[data-cat]").forEach(b => b.onclick = () => {
+    cat = +b.dataset.cat; query = ""; el.querySelector("[data-q]").value = ""; draw();
+  });
+  el.querySelector("[data-photo]").onchange = async e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    try { done({ e: "", img: await readPhoto(file), t: "" }); }
+    catch (_) { alert("Bilden kunde inte läsas."); }
+  };
+  el.querySelector("[data-close]").onclick = close;
+  el.onclick = e => e.target === el && close();
+  document.addEventListener("keydown", onKey);
+  document.body.appendChild(el);
+  draw();
+}
+
 // ---------- router ----------
-// Hash format: #<schedule>/<variant or activity>/<step>
+// Hash format: #<schedule>/<variant or choice>/<step>, #ny, #redigera/<id>, #kopia/<id>/<variant>
 function route() {
   const [id, sub, n] = location.hash.slice(1).split("/").map(decodeURIComponent);
-  const s = SCHEDULES.find(x => x.id === id);
-  if (!s) { stopTimer(); home(); }
-  else if (s.type === "steps") { stopTimer(); steps(s, sub, n); }
-  else { if (+n !== 0) stopTimer(); firstThen(s, sub, n); }
+  document.querySelectorAll(".modal").forEach(m => m.remove());
+  const s = findSchedule(id);
+  if (!(s && s.type === "firstThen" && timer?.sid === s.id && +n === 0)) stopTimer();
+  if (id === "ny" || id === "redigera" || id === "kopia") startEditor(id, sub, n);
+  else if (!s) home();
+  else if (s.type === "steps") steps(s, sub, n);
+  else firstThen(s, sub, n);
   window.scrollTo(0, 0);
 }
 
