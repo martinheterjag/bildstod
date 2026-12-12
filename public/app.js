@@ -21,9 +21,10 @@ function esc(s) {
 
 function art(p) {
   if (!p) return "";
-  if (p.a) return `<span class="art"><img src="${arasaacUrl(p.a)}" alt="" loading="lazy" draggable="false" crossorigin="anonymous"></span>`;
-  if (p.img) return `<span class="art"><img src="${esc(p.img)}" alt="" draggable="false"></span>`;
-  return `<span class="art emoji">${esc(p.e)}${p.b ? `<span class="badge emoji">${esc(p.b)}</span>` : ""}</span>`;
+  const badge = p.b ? `<span class="badge emoji">${esc(p.b)}</span>` : "";
+  if (p.a) return `<span class="art"><img src="${arasaacUrl(p.a)}" alt="" loading="lazy" draggable="false" crossorigin="anonymous">${badge}</span>`;
+  if (p.img) return `<span class="art"><img src="${esc(p.img)}" alt="" draggable="false">${badge}</span>`;
+  return `<span class="art emoji">${esc(p.e)}${badge}</span>`;
 }
 
 function picHtml(p, cls = "", attrs = "") {
@@ -134,10 +135,9 @@ function cleanPic(p) {
   const out = { t: String(p.t ?? "").slice(0, 60) };
   if (Number.isInteger(p.a) && p.a > 0) out.a = p.a;
   else if (typeof p.img === "string" && /^data:image\/(png|jpeg|webp);base64,[a-z0-9+/=]+$/i.test(p.img)) out.img = p.img;
-  else if (typeof p.e === "string" && p.e) {
-    out.e = p.e.slice(0, 16);
-    if (typeof p.b === "string" && p.b) out.b = p.b.slice(0, 16);
-  } else return null;
+  else if (typeof p.e === "string" && p.e) out.e = p.e.slice(0, 16);
+  else return null;
+  if (typeof p.b === "string" && p.b) out.b = p.b.slice(0, 16);
   return out;
 }
 
@@ -569,7 +569,8 @@ function boardView(b) {
         <button type="button" data-sel="left" aria-label="Flytta vänster"><span class="emoji">⬅️</span></button>
         <button type="button" data-sel="right" aria-label="Flytta höger"><span class="emoji">➡️</span></button>
         <button type="button" data-sel="pic"><span class="emoji">🔄</span> Byt bild</button>
-        <button type="button" data-sel="text"><span class="emoji">✏️</span> Text</button>` : ""}
+        <button type="button" data-sel="text"><span class="emoji">✏️</span> Text</button>
+        <button type="button" data-sel="badge"><span class="emoji">🏷️</span> Märke</button>` : ""}
       <button type="button" data-sel="del"><span class="emoji">🗑️</span> Ta bort</button>
       <button type="button" data-sel="none" aria-label="Avmarkera"><span class="emoji">✖️</span></button>
     </div>` : ""}
@@ -633,6 +634,7 @@ function selectionAction(b, action) {
   if (action === "none") selected.clear();
   else if (action === "del") return deleteSteps(b, [...selected]);
   else if (action === "pic") return replaceStep(b, i);
+  else if (action === "badge") return openBadgeSheet(b, i);
   else if (action === "text") {
     return openTextSheet("Ändra text", b.steps[i].t, t => { b.steps[i].t = t; touch(b); boardView(b); });
   } else {
@@ -643,6 +645,28 @@ function selectionAction(b, action) {
     touch(b);
   }
   boardView(b);
+}
+
+const BADGES = [["✋", "Stopp"], ["❌", "Inte"], ["✅", "Klart"], ["⬆️", "Upp"], ["⬇️", "Ner"], ["⏳", "Vänta"],
+  ["❓", "Fråga"], ["🔁", "Igen"], ["❄️", "Vinter"], ["🌧️", "Regn"], ["☀️", "Sol"], ["🌙", "Kväll"], ["💧", "Vatten"], ["❤️", "Gilla"]];
+
+// A small badge in the picture's corner, e.g. ✋ on 🎮 for "sluta spela".
+function openBadgeSheet(b, i) {
+  const step = b.steps[i];
+  const m = modal(`
+    <h2>Märke i hörnet</h2>
+    <div class="choices">
+      ${BADGES.map(([e, t]) => picHtml({ e, t }, "choice", `data-badge="${e}" aria-pressed="${step.b === e}"`)).join("")}
+    </div>
+    <div class="actions">
+      ${step.b ? `<button type="button" class="ghost danger" data-badge="">Ta bort märke</button>` : ""}
+    </div>`, "small");
+  m.$$("[data-badge]").forEach(el => el.onclick = () => {
+    if (el.dataset.badge) step.b = el.dataset.badge; else delete step.b;
+    touch(b);
+    m.close();
+    boardView(b);
+  });
 }
 
 function boardMenu(b) {

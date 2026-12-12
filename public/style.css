@@ -217,14 +217,14 @@ body.dragging .selbar { display: none; }
   display: flex; align-items: center; justify-content: center; padding: 10px;
 }
 .sheet {
-  width: min(100%, 900px); max-height: 90vh; padding: 18px; border-radius: 28px; background: var(--sky2);
+  width: min(100%, 900px); max-height: 90vh; max-height: 90dvh; padding: 18px; border-radius: 28px; background: var(--sky2);
   display: flex; flex-direction: column; gap: 12px; overflow-y: auto;
 }
 .sheet.small { width: min(100%, 520px); }
 .sheet h2 { margin: 0; font-size: 24px; }
 .sheet p { margin: 0; }
 .sheet-head { display: flex; gap: 10px; flex-shrink: 0; }
-.sheet.picker { overflow: hidden; height: 90vh; }
+.sheet.picker { overflow: hidden; height: 90vh; height: 90dvh; }
 .pk-status { font-weight: 800; flex-shrink: 0; }
 .pk-cats { flex-wrap: nowrap; overflow-x: auto; padding: 4px 2px 12px; flex-shrink: 0; }
 .pk-cats .chip { flex: 0 0 auto; }
@@ -235,6 +235,7 @@ body.dragging .selbar { display: none; }
 .choice { font-size: 48px; padding: 12px 4px; border: 4px solid transparent; }
 .choice .label { font-size: 15px; margin-top: 8px; }
 .choice.added { animation: added .6s; }
+.choice[aria-pressed="true"] { border-color: var(--green); background: #e9fbf7; }
 @keyframes added { 30% { transform: scale(1.12); border-color: var(--green); background: #e9fbf7; } }
 .input {
   font: inherit; font-size: 19px; font-weight: 700; color: var(--ink); width: 100%; min-width: 0;
@@ -320,8 +321,8 @@ body.dragging .selbar { display: none; }
   .step, .add-step { font-size: 46px; min-height: 140px; }
   .step .label, .add-step .label { font-size: 14px; }
   .modal { padding: 0; align-items: flex-end; }
-  .sheet { border-radius: 28px 28px 0 0; max-height: 92vh; }
-  .sheet.picker { height: 92vh; }
+  .sheet { border-radius: 28px 28px 0 0; max-height: 92vh; max-height: 92dvh; }
+  .sheet.picker { height: 92vh; height: 92dvh; }
   .choices { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }
   .choice { font-size: 42px; }
   .ft { gap: 6px; }

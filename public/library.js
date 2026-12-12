@@ -186,7 +186,12 @@ const TOPICS = [
     🎮 Spela tv-spel: spel, dataspel, datorspel
     📱 Surfplatta: ipad, mobil
     📺 Titta på tv: film
-    💻 Dator`],
+    💻 Dator
+    🎮+✋ Sluta spela: stäng av, tv-spel, dataspel, datorspel, skärmtid
+    📺+✋ Stäng av tv:n: sluta titta, skärmtid
+    📱+✋ Lägg bort surfplattan: sluta, ipad, mobil, skärmtid
+    💻+✋ Stäng av datorn: sluta, skärmtid
+    🧸+✋ Sluta leka: städa undan`],
   ["🏫", "Förskola & skola", `
     🏫 Förskolan: dagis, skolan
     🧑‍🏫 Fröken: pedagog, lärare
@@ -294,7 +299,7 @@ function parsePic(line) {
   const s = line.trim();
   const sp = s.indexOf(" ");
   const [e, b] = s.slice(0, sp).split("+");
-  const [t, words = ""] = s.slice(sp + 1).split(":");
+  const [t, words = ""] = s.slice(sp + 1).split(": ");
   const p = { e, t: t.trim() };
   if (b) p.b = b;
   if (words.trim()) p.k = words.trim();
