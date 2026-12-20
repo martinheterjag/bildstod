@@ -1103,13 +1103,14 @@ function openSync() {
       box.innerHTML = `
         <p>Synk är på. Använd samma kod på dina andra enheter:</p>
         <p class="code">${fmtCode(syncCode)}</p>
+        <figure class="qr">${qrSvg(link())}<figcaption>Skanna med kameran på telefonen eller surfplattan för att ansluta den.</figcaption></figure>
         <p class="help" data-sync-status>${syncStatusText()}</p>
         <div class="menu">
           <button type="button" class="icon-btn" data-copy><span class="emoji">📋</span> Kopiera länk till andra enheter</button>
           <button type="button" class="icon-btn" data-now><span class="emoji">🔄</span> Synka nu</button>
           <button type="button" class="icon-btn danger" data-stop><span class="emoji">⛔</span> Sluta synka på den här enheten</button>
         </div>
-        <p class="help">Öppna länken på telefonen, eller skriv in koden under ☁️ där. Den som har koden kan se och ändra dina bildstöd.</p>`;
+        <p class="help">Skanna QR-koden, öppna länken på telefonen eller skriv in koden under ☁️ där. Den som har koden kan se och ändra dina bildstöd.</p>`;
       box.querySelector("[data-copy]").onclick = async () => {
         try { await navigator.clipboard.writeText(link()); toast("Länken är kopierad."); }
         catch (_) { prompt("Kopiera länken:", link()); }

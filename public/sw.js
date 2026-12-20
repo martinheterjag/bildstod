@@ -1,6 +1,6 @@
 // Offline support: the app itself is network-first, ARASAAC pictograms are cache-first.
-const CACHE = "bildstod-v1";
-const SHELL = ["./", "index.html", "style.css", "library.js", "app.js"];
+const CACHE = "bildstod-v2";
+const SHELL = ["./", "index.html", "style.css", "library.js", "qr.js", "app.js"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)));
