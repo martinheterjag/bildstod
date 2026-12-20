@@ -393,7 +393,8 @@ function openTextSheet(heading, value, onSave) {
   const input = m.$("[data-text]");
   const done = () => { m.close(); onSave(input.value.trim()); };
   m.$("[data-save]").onclick = done;
-  input.onkeydown = e => e.key === "Enter" && done();
+  // A handler that returns false cancels the key, so don't return the && expression.
+  input.onkeydown = e => { if (e.key === "Enter") done(); };
   input.focus();
   input.select();
 }
